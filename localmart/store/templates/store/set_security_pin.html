@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Set Security PIN - LocalMart</title>
+</head>
+<body>
+    <h1>LocalMart</h1>
+    <h2>Set Your Security PIN</h2>
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Enter 4-digit PIN:</label>
+        <input
+            type="password"
+            name="pin"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            required
+        >
+
+        <br><br>
+
+        <label>Confirm PIN:</label>
+        <input
+            type="password"
+            name="confirm_pin"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">Save Security PIN</button>
+    </form>
+</body>
+</html>

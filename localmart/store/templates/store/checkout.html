@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LocalMart Checkout</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 30px;
+        }
+
+        .checkout-box {
+            background-color: white;
+            width: 500px;
+            max-width: 90%;
+            padding: 25px;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .place-order-btn {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .place-order-btn:hover {
+            background-color: #e68900;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>LocalMart</h1>
+    <h2>Checkout</h2>
+
+    <div class="checkout-box">
+
+        <h3>Order Summary</h3>
+
+        {% for item in cart_items %}
+            <p>
+                {{ item.product.name }}
+                × {{ item.quantity }}
+                = ₹{% widthratio item.product.price 1 item.quantity %}
+            </p>
+        {% empty %}
+            <p>Your cart is empty.</p>
+        {% endfor %}
+
+        <hr>
+
+        <h2>Grand Total: ₹{{ grand_total }}</h2>
+
+        <br>
+
+        {% if cart_items %}
+       
+   <form method="POST">
+    {% csrf_token %}
+
+    <label for="security_pin">Enter your Security PIN:</label>
+
+    <input
+        type="password"
+        id="security_pin"
+        name="security_pin"
+        inputmode="numeric"
+        pattern="[0-9]{4}"
+        maxlength="4"
+        placeholder="Enter 4-digit PIN"
+        required
+    >
+
+    <br><br>
+
+    <button class="place-order-btn" type="submit">
+        Verify PIN & Confirm Order
+    </button>
+    </form>
+    {% endif %}
+
+        <a class="back-btn" href="{% url 'view_cart' %}">
+            Back to Cart
+        </a>
+
+    </div>
+
+</body>
+</html>
+

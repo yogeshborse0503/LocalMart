@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Orders - LocalMart</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 30px;
+        }
+
+        .order-box {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>LocalMart</h1>
+
+    <h2>My Orders</h2>
+
+    {% for order in orders %}
+
+        <div class="order-box">
+
+            <h3>{{ order.product.name }}</h3>
+
+            <p>
+                Quantity: {{ order.quantity }}
+            </p>
+
+            <p>
+                Total Price: ₹{{ order.total_price }}
+            </p>
+
+            <p>
+                Order Date: {{ order.order_date }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No orders found.</p>
+
+    {% endfor %}
+
+    <br>
+
+    <a class="home-btn" href="{% url 'product_list' %}">
+        Continue Shopping
+    </a>
+
+</body>
+
+</html>

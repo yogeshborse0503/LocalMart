@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - LocalMart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        .product {
+            background: white;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .remove {
+            background: #dc3545;
+            color: white;
+            padding: 10px 14px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>❤️ My Wishlist</h1>
+
+        <a class="back" href="{% url 'product_list' %}">
+            ← Continue Shopping
+        </a>
+
+        {% for item in wishlist_items %}
+            <div class="product">
+
+                {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}"
+                         alt="{{ item.product.name }}">
+                {% endif %}
+
+                <div>
+                    <h3>{{ item.product.name }}</h3>
+                    <p>Price: ₹{{ item.product.price }}</p>
+                    <p>Category: {{ item.product.category }}</p>
+                </div>
+
+                <a class="remove"
+                   href="{% url 'remove_from_wishlist' item.product.id %}">
+                    Remove
+                </a>
+
+            </div>
+        {% empty %}
+            <p>Your wishlist is empty.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
+

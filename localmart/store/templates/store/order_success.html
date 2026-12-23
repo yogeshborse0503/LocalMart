@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success - LocalMart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .success-box {
+            background-color: white;
+            width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-box">
+
+        <h1>🎉 Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with LocalMart.</p>
+
+        <p>Your order has been placed successfully.</p>
+
+        <a class="home-btn" href="{% url 'product_list' %}">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</body>
+</html>

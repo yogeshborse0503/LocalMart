@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>LocalMart - Products</title>
+ 
+<style>
+        
+        button.wishlist-btn {
+            background-color: #e91e63;
+            color: white;
+            width: auto !important;
+            min-width: 0;
+            padding: 5px 9px !important;
+            font-size: 11px !important;
+            line-height: 1.2;
+            border: none;
+            border-radius: 5px;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        button.wishlist-btn:hover {
+            background-color: #c2185b;
+        }
+
+
+        form button {
+            background-color: #b01ee9;
+            color: white;
+            padding: 6px 10px;
+            font-size: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #c218b4;
+        }
+
+    form input,
+    form select {
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    form button {
+        width: auto;
+        padding: 8px 14px;
+        font-size: 14px;
+        margin: 5px 8px;
+    }
+
+    form a {
+        margin-left: 8px;
+    }
+
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+        color: #222;
+    }
+
+    header {
+        background: #173b67;
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    header h1 {
+        margin-top: 0;
+    }
+
+    header a {
+        color: white;
+        text-decoration: none;
+        margin-right: 15px;
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    header a:hover {
+        text-decoration: underline;
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit, minmax(220px, 1fr)
+        );
+        gap: 22px;
+    }
+
+    .product {
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px #00000012;
+        transition: transform 0.2s, box-shadow 0.2s;
+        overflow-wrap: anywhere;
+    }
+
+    .product:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px #00000020;
+    }
+
+    .product img {
+        width: 100%;
+        height: 190px;
+        object-fit: contain;
+        background: white;
+    }
+
+    .product h3 a {
+        color: #173b67;
+        text-decoration: none;
+    }
+
+    .price {
+        color: #087443;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    button {
+        background: #087443;
+        color: white;
+        border: none;
+        padding: 12px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        max-width: 100%;
+    }
+
+    button:hover {
+        background: #065c35;
+    }
+
+    button:disabled {
+        background: #888;
+        cursor: not-allowed;
+    }
+
+    .message {
+        background: #fff0c2;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 12px;
+        }
+
+        header {
+            padding: 15px;
+        }
+
+        header a {
+            margin-right: 10px;
+        }
+
+        .products {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .product {
+            padding: 12px;
+        }
+
+        .product img {
+            height: 130px;
+        }
+
+        .product p {
+            font-size: 14px;
+        }
+
+        .price {
+            font-size: 18px;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .products {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+
+</head>
+<body>
+
+<header>
+    <h1>LocalMart</h1>
+    <p>Welcome, {{ request.user.username }}</p>
+    <a href="{% url 'product_list' %}">Home</a>
+    <a href="{% url 'view_cart' %}">My Cart ({{ cart_count }})</a>
+    <a href="{% url 'view_orders' %}">My Orders</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</header>
+
+{% for message in messages %} <div class="message">{{ message }}</div>
+{% endfor %}
+
+
+<h2>Find Products</h2>
+
+<form method="GET" action="{% url 'product_list' %}">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search products..."
+        value="{{ search_query }}"
+    >
+
+    <select name="category">
+        <option value="">All Categories</option>
+
+        {% for cat in categories %}
+            <option value="{{ cat }}"
+                {% if selected_category == cat %}selected{% endif %}>
+                {{ cat }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Search</button>
+    <a href="{% url 'product_list' %}">Clear</a>
+</form>
+
+<h2>Available Products</h2>
+
+
+<div class="products">
+    {% for product in products %}
+        <div class="product">
+
+        <a href="{% url 'product_detail' product.id %}">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <p>Image not available</p>
+            {% endif %}
+        </a>
+
+        <h3>
+            <a href="{% url 'product_detail' product.id %}">
+                {{ product.name }}
+            </a>
+        </h3>
+
+        <p>{{ product.description }}</p>
+        <p class="price">₹{{ product.price }}</p>
+        <p>Category: {{ product.category }}</p>
+        <p>Available Stock: {{ product.stock }}</p>
+
+        {% if product.stock > 0 %}
+            <a href="{% url 'add_to_cart' product.id %}">
+        <form method="POST" action="{% url 'add_to_wishlist' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="wishlist-btn">
+                ❤️ Wishlist
+            </button>
+        </form>
+                <button>Add to Cart</button>
+            </a>
+        {% else %}
+            <button disabled>Out of Stock</button>
+        {% endif %}
+
+    </div>
+{% empty %}
+    <p>No products available.</p>
+{% endfor %}
+
+
+</div>
+
+</body>
+</html>

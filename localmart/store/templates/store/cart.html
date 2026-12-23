@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LocalMart Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 30px;
+        }
+
+        .cart-item {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .quantity-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 4px 9px;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .quantity-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .continue-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .remove-btn {
+            display: inline-block;
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .remove-btn:hover {
+            background-color: #b02a37;
+         }
+
+         .order-btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .order-btn:hover {
+            background-color: #e68900;
+        }
+    </style>
+</head>
+
+<body>
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <p>
+                {{ message }}
+            </p>
+
+        {% endfor %}
+
+    {% endif %}
+    <h1>LocalMart</h1>
+    <h2>My Cart</h2>
+
+    {% for item in cart_items %}
+
+        <div class="cart-item">
+
+            <h3>{{ item.product.name }}</h3>
+
+            <p>Price: ₹{{ item.product.price }}</p>
+
+            <p>
+                Quantity:
+
+                <a class="quantity-btn"
+                   href="{% url 'decrease_quantity' item.id %}">
+                    −
+                </a>
+
+                <strong>{{ item.quantity }}</strong>
+
+                <a class="quantity-btn"
+                   href="{% url 'increase_quantity' item.id %}">
+                    +
+                </a>
+            </p>
+
+            <p>
+                Total:
+                ₹{% widthratio item.product.price 1 item.quantity %}
+            </p>
+            <a class="remove-btn"
+   href="{% url 'remove_from_cart' item.id %}">
+    Remove
+</a>
+
+        </div>
+
+    {% empty %}
+
+        <p>Your cart is empty.</p>
+
+    {% endfor %}
+
+    <h2>
+    Grand Total: ₹{{ grand_total }}
+   </h2>
+   <a class="order-btn" href="{% url 'place_order' %}">
+    Place Order
+   </a>
+
+    <a class="continue-btn" href="/">
+        Continue Shopping
+    </a>
+
+</body>
+</html>

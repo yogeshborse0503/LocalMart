@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{{ product.name }} - LocalMart</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 30px;
+        }
+
+        .product-box {
+            background-color: white;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stock {
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .back {
+            margin-top: 20px;
+            display: block;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="product-box">
+
+        <h1>{{ product.name }}</h1>
+
+        <p>
+            {{ product.description }}
+        </p>
+
+        <p class="price">
+            Price: ₹{{ product.price }}
+        </p>
+
+        <p>
+            Category: {{ product.category }}
+        </p>
+
+        <p class="stock">
+            Available Stock: {{ product.stock }}
+        </p>
+
+
+        {% if product.stock > 0 %}
+
+            <a href="{% url 'add_to_cart' product.id %}">
+
+                <button>
+                    Add to Cart
+                </button>
+
+            </a>
+
+        {% else %}
+
+            <button disabled>
+                Out of Stock
+            </button>
+
+        {% endif %}
+
+
+        <a class="back" href="{% url 'product_list' %}">
+            ← Back to Products
+        </a>
+
+    </div>
+
+</body>
+
+</html>
